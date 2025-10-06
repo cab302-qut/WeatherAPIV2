@@ -96,29 +96,21 @@ public class WeatherController  {
      */
     @FXML
     private void displayWeather(WeatherData weatherData) {
-        Map<String, Double> tempData = weatherData.getTemperatureData();
-        if (weatherData.getValidData()) {
-            country.setText(weatherData.getCountry());
-            region.setText(weatherData.getRegion());
+
+
             List<ForecastController> hourlyControllers = List.of(
                     hourlyCard1Controller, hourlyCard2Controller, hourlyCard3Controller,
                     hourlyCard4Controller, hourlyCard5Controller, hourlyCard6Controller
             );
-            todayForecastLabel.setText("Forecast Date: " + weatherData.getLastUpdateTime()) ;
+          //  todayForecastLabel.setText()
             int i=0;
             URL imageUrl = getClass().getResource("/images/sunny.png");
             Image image = new Image(imageUrl.toExternalForm());
-            for (Map.Entry<String, Double> entry : tempData.entrySet()) {
-                String key = entry.getKey();
-                Double value = entry.getValue();
-                hourlyControllers.get(i).setInfo(key, image, value.toString());
-                i++;
-                if (i>=5) break;
-            }
 
-        } else {
-            country.setText(INVALID_RESULT);
-        }
+             hourlyControllers.get(i).setInfo(xxxxx, image, xxxxx);
+
+
+
 
     }
 

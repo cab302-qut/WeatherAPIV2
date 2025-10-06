@@ -65,36 +65,15 @@ public class WeatherAPIClient {
         try {
             CompletableFuture<String> future = MakeAsyncHttpRequest(search);
                     future.thenAccept(responseBody -> {
-                        JsonObject root = JsonParser.parseString(responseBody).getAsJsonObject();
-                        if (root.has("error")) {
-                            JsonObject errorObj = root.getAsJsonObject("error");
-                            int errorCode = errorObj.get("code").getAsInt();
-                            String errorMessage = "Error Code: " + errorObj.get("code").getAsInt() +"\nError Message: " + errorObj.get("message").getAsString();
-                            data.set(new WeatherData(false, errorMessage));
-                            System.out.println(errorMessage);
-                        } else {
 
-                            JsonObject current = root.getAsJsonObject("current");
-                            double currentTemp = current.get("temp_c").getAsDouble();
-                            String currentTime = current.get("last_updated").getAsString();
 
-                            JsonObject location = root.getAsJsonObject("location");
-                            String region = location.get("region").getAsString();
-                            String country = location.get("country").getAsString();
 
-                            data.set(new WeatherData(currentTemp, currentTime, region, country,true));
 
-                            JsonArray forecastDays = root.getAsJsonObject("forecast").getAsJsonArray("forecastday");
-                            JsonArray hours = forecastDays.get(0).getAsJsonObject().getAsJsonArray("hour");
 
-                            for (JsonElement hourElement : hours) {
-                                JsonObject hour = hourElement.getAsJsonObject();
-                                double hourTemp = hour.get("temp_c").getAsDouble();
-                                String hourTime = hour.get("time").getAsString();
-                                data.get().setTemperatureData(hourTime.split(" ")[1] , hourTemp);
-                            }
 
-                        }
+
+
+
                     }).join();
         } catch (NullPointerException ex) {
             ex.printStackTrace();
